@@ -12,5 +12,8 @@ export const socialLinks = [
   // Yelp added 2026-11-13. Uses the business ID form of the public page (yelp.com/biz/<id>),
   // which Yelp redirects to the named page; swap in the named URL if the owner shares it.
   { name: "Yelp", url: "https://www.yelp.com/biz/_wmUShRbZJGt-Y50rMWN5Q", icon: "yelp", sameAs: true },
+  // LinkedIn added 2026-11-16: the owner's personal profile, so it's left out of sameAs
+  // (sameAs is for profiles that belong to the business itself).
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/seanellisonmorales/", icon: "linkedin", sameAs: false },
   { name: "Google", url: "https://share.google/3ufcP8hVedraf8fMu", icon: "google", sameAs: false },
 ] as const;

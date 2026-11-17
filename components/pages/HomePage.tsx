@@ -320,6 +320,8 @@ function jsonLd(lang: Lang) {
       "@type": "PostalAddress",
       addressLocality: "Seattle",
       addressRegion: "WA",
+      // Neighborhood ZIP only (already public on Facebook); no street address on purpose.
+      postalCode: "98107",
       addressCountry: "US",
     },
     areaServed: neighborhoods.map((name) => ({

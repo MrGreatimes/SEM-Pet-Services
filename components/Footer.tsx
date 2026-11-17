@@ -57,7 +57,7 @@ export default function Footer({ lang = "en" }: { lang?: Lang }) {
             </p>
           </div>
           <div className="flex flex-col items-end gap-3 max-[640px]:items-start">
-            <ul className="flex items-center gap-2" aria-label={t.follow}>
+            <ul className="flex flex-wrap items-center gap-2" aria-label={t.follow}>
               {socialLinks.map(({ name, url, icon }) => (
                 <li key={name}>
                   <a
