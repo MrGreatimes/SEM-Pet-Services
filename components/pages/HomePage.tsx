@@ -383,6 +383,17 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </div>
             </div>
           </div>
+          {/* Photo credit watermark in the hero's bottom right corner, just above the fold
+              (owner request 2026-11-20). */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/watermark-work-sans.png"
+            alt=""
+            aria-hidden="true"
+            width={1561}
+            height={112}
+            className="pointer-events-none absolute bottom-6 right-6 z-10 h-auto w-[205px] opacity-60 max-[560px]:bottom-5 max-[560px]:right-4 max-[560px]:w-[145px]"
+          />
         </section>
 
         {/* WHY STROL */}
@@ -425,6 +436,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <div className="grid grid-cols-4 max-[860px]:grid-cols-1 gap-6 max-[860px]:gap-2.5 max-w-site max-[860px]:max-w-[560px] mx-auto mt-8 max-[560px]:mt-6 max-[440px]:mt-4">
               <OfferCard
                 image="/images/Kaasie 1.jpeg"
+                watermark={false}
                 alt={t.walkAlts[0]}
                 title={t.walk(20)}
                 href={`${rates}#walking`}
@@ -468,6 +480,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
               />
               <OfferCard
                 image="/images/Manu 2.jpeg"
+                watermark={false}
                 alt={t.cat.alt}
                 title={t.cat.title}
                 href={`${rates}#cat-sitting`}

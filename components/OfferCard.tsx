@@ -11,6 +11,8 @@ type OfferCardProps = {
   note?: string;
   imgClassName?: string;
   href: string;
+  // Morales Photo watermark on the enlarged photo; off for photos the owner didn't take.
+  watermark?: boolean;
 };
 
 // Desktop: photo on top, text below. Below the desktop breakpoint (<=860px) the card
@@ -21,7 +23,7 @@ type OfferCardProps = {
 // At <=860px the photo's tap area is widened with an ::after layer to the whole left
 // strip (card edge to halfway into the gap, full card height; the card's overflow-hidden
 // trims it), so a tap just below the thumbnail still opens the photo.
-export default function OfferCard({ image, fullImage, alt, title, price, items = [], note, imgClassName, href }: OfferCardProps) {
+export default function OfferCard({ image, fullImage, alt, title, price, items = [], note, imgClassName, href, watermark = true }: OfferCardProps) {
   return (
     <div className="bg-card border border-cream-alt rounded-site shadow-site overflow-hidden flex flex-col max-[860px]:flex-row max-[860px]:items-start max-[860px]:gap-3 max-[860px]:p-2.5">
       <div className="relative aspect-square bg-gradient-to-br from-gold-light to-cream-alt overflow-hidden max-[860px]:overflow-visible max-[860px]:w-[100px] max-[860px]:flex-none max-[860px]:rounded-[10px]">
@@ -30,6 +32,7 @@ export default function OfferCard({ image, fullImage, alt, title, price, items =
           fullImage={fullImage}
           alt={alt}
           imgClassName={imgClassName}
+          watermark={watermark}
           buttonClassName="max-[860px]:after:absolute max-[860px]:after:content-[''] max-[860px]:after:-left-2.5 max-[860px]:after:-top-2.5 max-[860px]:after:-right-1.5 max-[860px]:after:-bottom-[1000px]"
         />
       </div>

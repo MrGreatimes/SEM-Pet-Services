@@ -277,6 +277,12 @@ export default function Header({ lightPage = false, subnav }: { lightPage?: bool
   const onPill = scrolled || lightPage;
   const logoPrimaryOpacity = onPill ? "opacity-100 dark:opacity-0" : "opacity-0";
   const logoReverseOpacity = onPill ? "opacity-0 dark:opacity-100" : "opacity-100";
+  // Logo size (owner request 2026-11-20): larger at the top of the page, shrinking to
+  // its pill size once the page scrolls (or the phone menu opens, so it stays clear of
+  // the slide-out links). It grows with a transform from its left edge, so the header
+  // row's height and layout never change; at 1.5x (1.4x on phones) it still fits
+  // inside the row's top and bottom padding.
+  const logoLarge = !scrolled && !open;
   // Hamburger/X bars match the logo's color; the button lifts on hover.
   const barColor = scrolled || lightPage ? "bg-primary group-hover:bg-primary-dark dark:bg-primary-dark dark:group-hover:bg-white" : "bg-white";
 
@@ -329,7 +335,9 @@ export default function Header({ lightPage = false, subnav }: { lightPage?: bool
               logo changes. */}
           <span
             aria-hidden="true"
-            className="relative block h-12 max-[560px]:h-10 aspect-[1745/711]"
+            className={`relative block h-12 max-[560px]:h-10 aspect-[1745/711] origin-left transition-transform duration-300 ease-out motion-reduce:transition-none ${
+              logoLarge ? "scale-150 max-[560px]:scale-[1.4]" : "scale-100"
+            }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

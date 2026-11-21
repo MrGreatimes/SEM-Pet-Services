@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLang } from "@/components/LangRoot";
 
-export type ViewerPhoto = { image: string; fullImage?: string; alt: string };
+export type ViewerPhoto = { image: string; fullImage?: string; alt: string; watermark?: boolean };
 
 type PhotoViewerProps = {
   image: string;
@@ -17,6 +17,9 @@ type PhotoViewerProps = {
   sizes?: string;
   // Extra classes for the thumbnail button, e.g. an ::after layer that widens its tap area.
   buttonClassName?: string;
+  // Show the "Morales Photo" watermark in the bottom right corner of the enlarged photo
+  // (owner request 2026-11-20; offer cards only, not photos the owner didn't take).
+  watermark?: boolean;
   // Several photos to swipe through in the viewer (the My Mission stack). `index` is this
   // thumbnail's photo; `onClose` gets the photo showing when the viewer closes.
   gallery?: { photos: ViewerPhoto[]; index: number; onClose?: (index: number) => void };
@@ -65,6 +68,7 @@ export default function PhotoViewer({
   sizes = "(max-width: 860px) 100px, 300px",
   buttonClassName,
   gallery,
+  watermark,
 }: PhotoViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -84,7 +88,7 @@ export default function PhotoViewer({
   const [hiRes, setHiRes] = useState<"off" | "loading" | "ready">("off");
   if (view.s > 1.5 && hiRes === "off") setHiRes("loading");
 
-  const photos = gallery?.photos ?? [{ image, fullImage, alt }];
+  const photos = gallery?.photos ?? [{ image, fullImage, alt, watermark }];
   const n = photos.length;
   const current = photos[Math.min(idx, n - 1)];
   const src = current.fullImage ?? current.image;
@@ -515,6 +519,32 @@ export default function PhotoViewer({
               view.s > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
             } ${loaded ? "opacity-100" : "opacity-0"}`}
           />
+        )}
+        {/* Watermark: a layer the photo's size with the same transform, so it zooms and
+            pans with the photo. As an absolute child of this centered flex box it sits
+            exactly over the photo; it lives outside the image so the zoom math (which
+            measures the image's parent) is unchanged. */}
+        {open && current.watermark && fit && (
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute rounded-site transition-opacity duration-200 ${loaded ? "opacity-100" : "opacity-0"}`}
+            style={{
+              width: fit.w,
+              height: fit.h,
+              transform: `translate(${view.x + swipe}px, ${view.y}px) scale(${view.s})`,
+              transition: gesturing ? "opacity 200ms" : `transform ${SWITCH_MS}ms ease-out, opacity 200ms`,
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/watermark-work-sans.png"
+              alt=""
+              width={1561}
+              height={112}
+              draggable={false}
+              className="absolute bottom-[3%] right-[3%] h-auto w-[36%] opacity-60 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]"
+            />
+          </div>
         )}
         {open && hiRes === "loading" && (
           <Image
