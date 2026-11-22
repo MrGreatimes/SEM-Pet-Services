@@ -13,6 +13,7 @@ import { bookingUrl } from "@/lib/booking";
 import { neighborhoods } from "@/lib/neighborhoods";
 import { localePath, siteUrl, type Lang } from "@/lib/i18n";
 import { socialLinks } from "@/lib/social";
+import { phoneDisplay, phoneHref, phoneIntl } from "@/lib/phone";
 
 // The homepage, in English (app/page.tsx, "/") and Spanish (app/es/page.tsx, "/es").
 // All visible text is in `copy` below, English and Spanish side by side; the layout is
@@ -128,6 +129,7 @@ const copy = {
     bookMeet: "Book a Meet & Greet",
     newTab: " (opens in a new tab)",
     meetDetails: "Free · 30 minutes · Location of your choice",
+    phonePrompt: "Prefer to talk? Call or text",
     bookingNote: null as string | null,
     or: "or",
     sendNote: "Questions or requests? Send me a note.",
@@ -250,6 +252,7 @@ const copy = {
     bookMeet: "Agendar cita para conocernos",
     newTab: " (se abre en una pestaña nueva)",
     meetDetails: "Gratis · 30 minutos · En el lugar que usted elija",
+    phonePrompt: "¿Prefiere hablar? Llame o mándeme un mensaje de texto al",
     // Square's booking page has no Spanish version of my service text; remove this line
     // if that changes.
     bookingNote: "La página de reservas está en inglés." as string | null,
@@ -313,7 +316,8 @@ function jsonLd(lang: Lang) {
     url: `${siteUrl}${lang === "es" ? "/es" : ""}`,
     image: encodeURI(`${siteUrl}/images/Owner and Chloe 1 edit.jpeg`),
     logo: encodeURI(`${siteUrl}/images/Strol logo v2 primary.png`),
-    priceRange: "$$",
+    telephone: phoneIntl,
+    priceRange: "$",
     knowsLanguage: ["en", "es"],
     sameAs: socialLinks.filter((s) => s.sameAs).map((s) => s.url),
     address: {
@@ -360,7 +364,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
 
       <main>
         {/* HERO */}
-        <section className="hero-bg relative min-h-screen flex items-center pt-[130px] pb-12 text-white max-[860px]:min-h-[100svh] max-[860px]:pt-[110px] max-[860px]:items-end max-[860px]:pb-16">
+        {/* Hero text sits at the bottom of the screen (owner request 2026-11-21): the button's
+            bottom edge lines up with the watermark's (both 24px up, 20px on phones).
+            Below 480px there's no room for both side by side (measured: the Spanish button
+            needs 480px, the English one 420px), so the button sits 15px above the watermark. */}
+        <section className="hero-bg relative min-h-screen flex items-end pt-[130px] pb-6 text-white max-[860px]:min-h-[100svh] max-[860px]:pt-[110px] max-[560px]:pb-5 max-[479px]:pb-11">
           <div
             className="absolute inset-0 z-0"
             style={{
@@ -370,7 +378,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             aria-hidden="true"
           />
           <div className="relative z-10 w-full mx-auto max-w-site px-6">
-            <div className="max-w-[620px] mt-[100px]">
+            <div className="max-w-[620px]">
               <h1 className="text-white text-[2.6rem] max-[560px]:text-[2rem] mb-5">{t.heroTitle}</h1>
               <p className="text-white/85 text-[1.05rem] max-w-[460px] mb-8">{t.heroText}</p>
               <div className="flex gap-4 flex-wrap">
@@ -384,7 +392,8 @@ export default function HomePage({ lang }: { lang: Lang }) {
             </div>
           </div>
           {/* Photo credit watermark in the hero's bottom right corner, just above the fold
-              (owner request 2026-11-20). */}
+              (owner request 2026-11-20). 164px wide (116px at <=560px), 20% smaller since 2026-11-21.
+              The text block above still lines up with its bottom edge. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/watermark-work-sans.png"
@@ -392,7 +401,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             aria-hidden="true"
             width={1561}
             height={112}
-            className="pointer-events-none absolute bottom-6 right-6 z-10 h-auto w-[205px] opacity-60 max-[560px]:bottom-5 max-[560px]:right-4 max-[560px]:w-[145px]"
+            className="pointer-events-none absolute bottom-6 right-6 z-10 h-auto w-[164px] opacity-60 max-[560px]:bottom-5 max-[560px]:right-4 max-[560px]:w-[116px]"
           />
         </section>
 
@@ -675,6 +684,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </a>
               <p className="text-charcoal-soft text-[0.85rem] mt-2">{t.meetDetails}</p>
               {t.bookingNote && <p data-lang-only className="text-charcoal-soft text-[0.8rem] mt-0.5">{t.bookingNote}</p>}
+              {/* Business phone (Google Voice), owner request 2026-11-21. */}
+              <p className="text-charcoal text-[0.95rem] mt-3 max-[440px]:mt-2 max-[440px]:text-[0.9rem]">
+                {t.phonePrompt}{" "}
+                <a href={phoneHref} className="font-semibold text-primary-dark underline underline-offset-4 decoration-2 whitespace-nowrap">
+                  {phoneDisplay}
+                </a>
+              </p>
             </div>
 
             <div className="flex items-center gap-4 max-w-[640px] mx-auto w-full mt-8 max-[440px]:mt-4" aria-hidden="true">
@@ -693,7 +709,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <Footer lang={lang} />
+      <Footer lang={lang} onHome />
     </LangRoot>
   );
 }
