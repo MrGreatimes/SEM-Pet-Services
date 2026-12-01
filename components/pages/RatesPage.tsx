@@ -19,8 +19,8 @@ import StrolMacron from "@/components/StrolMacron";
 
 type Row = [string, React.ReactNode];
 
-const holidaysEn = "Thanksgiving, Dec 24–Jan 1, July 4th";
-const holidaysEs = "Día de Acción de Gracias, 24 dic–1 ene, 4 de julio";
+const holidaysEn = "Thanksgiving Day and the day after, Dec 24 to Jan 1, and July 4";
+const holidaysEs = "Día de Acción de Gracias y el día siguiente, del 24 de diciembre al 1 de enero, y el 4 de julio";
 
 const copy = {
   en: {
@@ -112,6 +112,8 @@ const copy = {
       note: "Two hours at a nearby off-leash park.",
       head: ["Trip", "Rate"],
       rows: [["Off-leash dog park trip", "$70 per trip"]] as Row[],
+      leash:
+        "Dogs stay on leash outside the home, except during a booked off-leash park trip at a designated off-leash area. Booking a park trip counts as your permission for off-leash time.",
       addOns: [
         ["Each extra dog", "+$20"],
         [`Holiday trips (${holidaysEn})`, "+$10/trip"],
@@ -125,7 +127,7 @@ const copy = {
       "Current vaccination records (rabies required; Bordetella for dog park trips)",
       "Feeding schedule, medication instructions (dosage/timing), and any behavioral notes",
       "House access details (keys, alarm codes, wifi)",
-      "Cancellation terms acknowledged by the client",
+      "Signed service agreement and veterinary release form",
     ],
     insurance: (
       <>
@@ -144,6 +146,8 @@ const copy = {
       ["Inside 24 hours", "50% of the total stay due (deposit included)"],
     ] as Row[],
     termsWhy: "Other bookings are turned away to hold your dates, which is why these terms apply regardless of cancellation reason.",
+    earlyReturn:
+      "Once a stay has started, its dates can't be shortened, and the full booked stay is charged even if you return home early. Extending a stay can be discussed and is billed at standard rates.",
     shortTitle: "Dog walks, cat visits and park trips",
     shortTerms:
       "24 hours notice to cancel or reschedule without charge; cancellations inside 24 hours are charged the full rate",
@@ -158,13 +162,21 @@ const copy = {
       </>,
       "Deposit becomes non-refundable if canceled within 48 hours of the start",
       <>
-        <strong>Balance due:</strong> day of arrival
+        <strong>Balance due:</strong> by the end of the last day of the stay, the day you return home
       </>,
       "Total dollar amount confirmed in writing (text/email) before the stay begins",
     ],
     paymentShortTitle: "Walks, visits and park trips",
     paymentShort: "Paid after each service",
-    methods: ["Venmo", "Zelle", "Cash"],
+    methods: ["Square", "Venmo", "Zelle", "Cash"],
+    lateTitle: "Late payment",
+    late: "If a balance is still unpaid 7 days after it's due, a one-time late fee of 10% of the unpaid balance is added, and future bookings are paused until the full amount is paid.",
+    duringTitle: "During Your Booking",
+    during: [
+      ["Supplies", "Please leave enough food, treats, medications, litter and supplies for the whole booking, plus extra in case your return is delayed. If supplies run out and I have to buy more, you'll reimburse the full cost."],
+      ["Keys", "Keys are labeled with a code only, never your name or address, and are returned at the end of each booking unless you'd like me to keep one for future bookings."],
+      ["Photos", "Photos of your pet may be shared on Strol's website and social media. Your name, address and home are never shown. You can opt out anytime."],
+    ],
     emergencyTitle: "In an Emergency",
     emergency:
       "My approach is prevention-first: staying alert to hazards and avoiding unnecessary risk during every walk or stay. If a medical emergency does happen, I'll contact you immediately and arrange transport for your pet by pet taxi or with your help, to your designated vet, or to the nearest emergency vet if I can't reach you.",
@@ -270,6 +282,8 @@ const copy = {
       note: "Dos horas en un parque cercano donde los perros pueden andar sin correa.",
       head: ["Visita", "Tarifa"],
       rows: [["Visita al parque para perros sin correa", "$70 por visita"]] as Row[],
+      leash:
+        "Fuera de casa, los perros siempre van con correa, excepto durante una visita al parque reservada, en un área designada para andar sin correa. Al reservar una visita al parque, usted me da su permiso para ese tiempo sin correa.",
       addOns: [
         ["Cada perro adicional", "+$20"],
         [`Visitas en días festivos (${holidaysEs})`, "+$10/visita"],
@@ -283,7 +297,7 @@ const copy = {
       "Cartilla de vacunación al día (rabia obligatoria; Bordetella para visitas al parque)",
       "Horario de comidas, instrucciones de medicamentos (dosis y horario) y cualquier nota sobre su conducta",
       "Detalles para entrar a la casa (llaves, códigos de alarma, wifi)",
-      "Condiciones de cancelación aceptadas por el cliente",
+      "Contrato de servicio y formulario de autorización veterinaria, firmados",
     ],
     insurance: (
       <>
@@ -304,6 +318,8 @@ const copy = {
     ] as Row[],
     termsWhy:
       "Rechazo otras reservas para apartar sus fechas, por eso estas condiciones se aplican sin importar el motivo de la cancelación.",
+    earlyReturn:
+      "Una vez que empieza la estadía, ya no se pueden acortar las fechas, y se cobra la estadía completa que reservó aunque regrese a casa antes. Si quiere extender la estadía, lo podemos platicar, y los días extra se cobran a la tarifa normal.",
     shortTitle: "Paseos, visitas a gatos y visitas al parque",
     shortTerms:
       "Avise con 24 horas para cancelar o cambiar la fecha sin costo; las cancelaciones con menos de 24 horas de aviso se cobran a la tarifa completa",
@@ -318,13 +334,21 @@ const copy = {
       </>,
       "El depósito deja de ser reembolsable si se cancela dentro de las 48 horas previas al inicio",
       <>
-        <strong>Saldo:</strong> se paga el día de llegada
+        <strong>Saldo:</strong> se paga a más tardar al final del último día de la estadía, el día que usted regresa a casa
       </>,
       "El monto total se confirma por escrito (mensaje de texto o correo) antes de que empiece la estadía",
     ],
     paymentShortTitle: "Paseos, visitas y visitas al parque",
     paymentShort: "Se pagan después de cada servicio",
-    methods: ["Venmo", "Zelle", "Efectivo"],
+    methods: ["Square", "Venmo", "Zelle", "Efectivo"],
+    lateTitle: "Pago atrasado",
+    late: "Si un saldo sigue sin pagarse 7 días después de la fecha en que vencía, se agrega un cargo único por pago atrasado del 10% del saldo pendiente, y las reservas futuras quedan en pausa hasta que se pague el monto completo.",
+    duringTitle: "Durante su reserva",
+    during: [
+      ["Comida y artículos", "Por favor deje suficiente comida, premios, medicamentos, arena y demás artículos para toda la reserva, y un poco más por si su regreso se retrasa. Si se acaban y tengo que comprar más, usted me reembolsa el costo completo."],
+      ["Llaves", "Las llaves se marcan solo con un código, nunca con su nombre ni su dirección, y se las devuelvo al final de cada reserva, a menos que prefiera que me quede con una para futuras reservas."],
+      ["Fotos", "Es posible que comparta fotos de su mascota en el sitio web y las redes sociales de Strol. Nunca se muestran su nombre, su dirección ni su casa. Puede pedir que no se compartan en cualquier momento."],
+    ],
     emergencyTitle: "En caso de emergencia",
     emergency:
       "Mi enfoque es la prevención: estar atento a los peligros y evitar riesgos innecesarios en cada paseo o estadía. Si llega a ocurrir una emergencia médica, me comunicaré con usted de inmediato y organizaré el traslado de su mascota, en un taxi para mascotas o con su ayuda, a su veterinario, o a la clínica veterinaria de emergencia más cercana si no logro comunicarme con usted.",
@@ -493,6 +517,7 @@ export default function RatesPage({ lang }: { lang: Lang }) {
                   <h3 className={blockTitle}>{t.park.title}</h3>
                   <p className={rateNote}>{t.park.note}</p>
                   <RateTable head={t.park.head} rows={t.park.rows} />
+                  <p className="text-charcoal-soft text-[0.85rem] mt-4">{t.park.leash}</p>
                 </div>
                 <div className={`${card} mt-8`}>
                   <h3 className={blockTitle}>{t.addOns}</h3>
@@ -525,6 +550,7 @@ export default function RatesPage({ lang }: { lang: Lang }) {
                 <h4 className={subTitle}>{t.overnightTerms}</h4>
                 <RateTable head={t.termsHead} rows={t.terms} variant="terms" />
                 <p className="text-charcoal-soft text-[0.85rem] mt-4">{t.termsWhy}</p>
+                <p className="text-charcoal-soft mt-3">{t.earlyReturn}</p>
 
                 <h4 className={`${subTitle} mt-6`}>{t.shortTitle}</h4>
                 <p className="text-charcoal-soft">{t.shortTerms}</p>
@@ -554,6 +580,18 @@ export default function RatesPage({ lang }: { lang: Lang }) {
                     </span>
                   ))}
                 </div>
+                <h4 className={`${subTitle} mt-6`}>{t.lateTitle}</h4>
+                <p className="text-charcoal-soft">{t.late}</p>
+              </div>
+
+              <div className={`${card} mt-8`}>
+                <h3 className={blockTitle}>{t.duringTitle}</h3>
+                {t.during.map(([title, text], i) => (
+                  <div key={title} className={i > 0 ? "mt-6" : ""}>
+                    <h4 className={subTitle}>{title}</h4>
+                    <p className="text-charcoal-soft">{text}</p>
+                  </div>
+                ))}
               </div>
 
               <div className="rounded-site p-7 px-8 max-[560px]:p-6 mt-8 bg-gold-light border-l-4 border-gold-dark">
