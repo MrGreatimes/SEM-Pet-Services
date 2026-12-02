@@ -60,22 +60,27 @@ const copy = {
     servicesTitle: "Dog Walking, Pet Sitting & Park Trips",
     walk: (min: number) => `${min}-Minute Walk`,
     perWalk: (price: number) => `$${price} per walk`,
-    walkAlts: ["German shepherd resting its head on a lap", "Dog on a walk", "Golden retriever on a leash beside blue hydrangeas", "Dog on a walk"],
+    walkAlts: [
+      "Malinois and German shepherd mix resting its head on a blue pillow",
+      "Corgi on a red leash in front of glass office towers",
+      "Golden retriever on a leash beside blue hydrangeas",
+      "Small white terrier on a red leash by a curved concrete bench",
+    ],
     park: {
-      alt: "Dog lying in the dirt at an off-leash park",
+      alt: "Golden retriever and husky mix lying in the dirt at an off-leash dog park",
       title: "Off-Leash Dog Park Trip",
       price: "$70 per trip",
       items: ["+$20 per extra dog"],
       note: "Two hours at a nearby off-leash park.",
     },
     cat: {
-      alt: "Tabby cat stretched out on a pink blanket",
+      alt: "Tabby Maine Coon cat stretched out on a fluffy pink blanket",
       title: "Cat Sitting",
       price: "$27–$42 per visit",
       items: ["30 to 60-minute visits, plus overnight house sitting."],
     },
     overnight: {
-      alt: "Dog resting comfortably outdoors",
+      alt: "Blue merle corgi relaxing at home by the fireplace",
       title: "Overnight Stay",
       price: "From $70 per night",
       items: ["Feedings, potty trips and overnight house presence included", "Add walks from +$15/day"],
@@ -96,14 +101,14 @@ const copy = {
       "Caring for dogs of every age and temperament has taught me that trust is earned one visit at a time, not promised in a listing.",
     photosLabel: "Photos of Sean with pets",
     photoAlts: [
-      "The owner of Strol with a dog",
-      "The owner of Strol holding a small black dog on the waterfront",
-      "The owner of Strol with a cat on his shoulder",
-      "The owner of Strol holding a white dog in a bow tie collar",
-      "The owner of Strol getting a kiss from a dog",
-      "The owner of Strol with a dog resting on the couch behind him",
-      "The owner of Strol laughing as a dog paws at his face",
-      "The owner of Strol petting a German shepherd lying on her bed by a window",
+      "Sean, Strol's owner, kneeling on a sunny street with two German shepherds",
+      "Sean holding a small curly black dog on the Seattle waterfront",
+      "Sean smiling as a tabby cat climbs onto his shoulder",
+      "Sean holding a white dog in a plaid bow tie collar",
+      "A German shepherd giving Sean a kiss on a neighborhood street",
+      "Sean with a small terrier mix resting on the couch behind him",
+      "Sean laughing as a light-colored dog paws at his face",
+      "Sean petting a Malinois and German shepherd mix on her bed on a porch",
     ],
     bio: [
       "Hi, I'm Sean. Born and raised in Seattle, I cared for the pets of friends, family, and neighbors long before I started doing it professionally. I have hands-on experience across dogs, cats, birds, rabbits, and more, from high-energy puppies to senior dogs who need a slower pace. I speak both English and Spanish, so you can book and get updates in whichever you prefer.",
@@ -175,26 +180,26 @@ const copy = {
     walk: (min: number) => `Paseo de ${min} minutos`,
     perWalk: (price: number) => `$${price} por paseo`,
     walkAlts: [
-      "Pastor alemán con la cabeza apoyada en un regazo",
-      "Perro de paseo",
+      "Mezcla de malinois y pastor alemán con la cabeza apoyada en un cojín azul",
+      "Corgi con correa roja frente a edificios de oficinas de vidrio",
       "Golden retriever con correa junto a unas hortensias azules",
-      "Perro de paseo",
+      "Perrito terrier blanco con correa roja junto a una banca curva de concreto",
     ],
     park: {
-      alt: "Perro acostado en la tierra en un parque para perros sin correa",
+      alt: "Mezcla de golden retriever y husky acostado en la tierra en un parque para perros sin correa",
       title: "Visita al parque para perros",
       price: "$70 por visita",
       items: ["+$20 por cada perro adicional"],
       note: "Dos horas en un parque cercano donde pueden andar sin correa.",
     },
     cat: {
-      alt: "Gato atigrado estirado sobre una cobija rosa",
+      alt: "Gato maine coon atigrado estirado sobre una cobija rosa y esponjosa",
       title: "Cuidado de gatos",
       price: "$27–$42 por visita",
       items: ["Visitas de 30 a 60 minutos, y también cuidado nocturno en casa."],
     },
     overnight: {
-      alt: "Perro descansando cómodamente al aire libre",
+      alt: "Corgi merle azul descansando en casa junto a la chimenea",
       title: "Estadía nocturna",
       price: "Desde $70 por noche",
       items: [
@@ -219,14 +224,14 @@ const copy = {
       "Cuidar perros de todas las edades y temperamentos me ha enseñado que la confianza se gana visita a visita, no se promete en un anuncio.",
     photosLabel: "Fotos de Sean con mascotas",
     photoAlts: [
-      "El dueño de Strol con un perro",
-      "El dueño de Strol cargando un perrito negro junto al agua",
-      "El dueño de Strol con un gato en el hombro",
-      "El dueño de Strol cargando un perro blanco con collar de moño",
-      "El dueño de Strol recibiendo un beso de un perro",
-      "El dueño de Strol con un perro descansando en el sillón detrás de él",
-      "El dueño de Strol riéndose mientras un perro le toca la cara con la pata",
-      "El dueño de Strol acariciando a una pastora alemana acostada en su cama junto a una ventana",
+      "Sean, dueño de Strol, de rodillas en una calle soleada con dos pastores alemanes",
+      "Sean cargando un perrito negro de pelo rizado en el malecón de Seattle",
+      "Sean sonriendo mientras un gato atigrado se le sube al hombro",
+      "Sean cargando un perro blanco con collar de moño a cuadros",
+      "Un pastor alemán dándole un beso a Sean en una calle del vecindario",
+      "Sean con un perrito mestizo descansando en el sillón detrás de él",
+      "Sean riéndose mientras un perro de pelo claro le toca la cara con la pata",
+      "Sean acariciando a una perra mezcla de malinois y pastor alemán en su cama en el porche",
     ],
     bio: [
       "Hola, soy Sean. Nací y crecí en Seattle, y cuidaba las mascotas de amigos, familiares y vecinos mucho antes de dedicarme a esto profesionalmente. Tengo experiencia práctica con perros, gatos, aves, conejos y más, desde cachorros llenos de energía hasta perros mayores que necesitan un ritmo más tranquilo. Hablo inglés y español, así que puede reservar y recibir actualizaciones en el idioma que prefiera.",
@@ -277,6 +282,8 @@ type Review = {
   date?: { en: string; es: string };
   pet: string;
   photo: string;
+  // Describes the pet photo, in each page language.
+  alt: { en: string; es: string };
   imgClassName: string;
   text: string;
 };
@@ -288,6 +295,10 @@ const reviews: Review[] = [
     date: { en: "Sep 8, 2026", es: "8 sep 2026" },
     pet: "Ollie",
     photo: "/images/Ollie 3.jpeg",
+    alt: {
+      en: "Ollie, a golden retriever and husky mix, lying in the grass on a leash",
+      es: "Ollie, mezcla de golden retriever y husky, acostado en el pasto con correa",
+    },
     imgClassName: "object-[50%_81%] origin-[29%_50%] scale-[1.8]",
     text: "It takes a lot of faith to trust your entire home and your beloved dog to someone for weeks. Sean wholly earns that trust. We are so thankful for his amazing care of our dog Ollie and our home. He left our home in better condition than we left it, even offering to fix our hopeless robot vacuum and mow our lawn. He also took amazing care of Ollie. He provided multiple video and picture updates every day, so we always knew what Ollie was up to. It made leaving our family member behind a lot easier. We knew Ollie was having as much fun (if not more) while we were gone as Sean took him to all his favorite spots. We could tell Ollie was totally comfortable with him, because he quickly exposed Sean to all his weird Golden Retriever quirks and Husky stubbornness. We plan to use Sean many more times in the future. He's our first contact for watching Ollie and our home and fully recommend him taking care of your most valued things.",
   },
@@ -297,6 +308,10 @@ const reviews: Review[] = [
     date: { en: "Nov 12, 2026", es: "12 nov 2026" },
     pet: "Kaasie & Manu",
     photo: "/images/Kaasie 2.jpeg",
+    alt: {
+      en: "Kaasie, a Malinois and German shepherd mix, in a flower collar on a rock",
+      es: "Kaasie, mezcla de malinois y pastor alemán, con collar de flores sobre una roca",
+    },
     imgClassName: "object-top origin-[87%_38%] scale-[1.4]",
     // Updated review (Nov 12, 2026), quoted as written. Blank lines are paragraph breaks.
     text: "We absolutely love having Sean look after Kaasie (Belgian malinoise/german shep adult female) and Manu (maine coon adult male)! He is just wonderful with them. He has such a natural connection with cats and really takes the time to get to know their personalities and little quirks. It means so much to know they’re not just being looked after, but genuinely loved and cared for while we’re away.\n\nHe’s also incredible when it comes to looking after our home. He’s thoughtful, respectful, and notices all the little things. Honestly, we often come home to find everything in even better shape than when we left! He goes above and beyond, and it’s clear how much pride he takes in making sure everything is taken care of.\n\nIt’s hard to put a price on the peace of mind that comes from knowing your pets and home are in such good hands. We never have to worry when Sean is looking after things. He’s someone we trust completely, and we feel incredibly lucky to have found him. I would recommend him in a heartbeat to anyone looking for someone truly special to care for their pets and home.",
@@ -618,7 +633,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <h2 className="text-center">{t.reviewsTitle}</h2>
             {t.reviewsNote && <p data-lang-only className="text-charcoal-soft text-[0.9rem] text-center mt-2">{t.reviewsNote}</p>}
             <div className="grid grid-cols-2 max-[860px]:grid-cols-1 items-start gap-6 max-[560px]:gap-4 mt-8 max-[560px]:mt-6">
-              {reviews.map(({ name, service, date, pet, photo, imgClassName, text }) => (
+              {reviews.map(({ name, service, date, pet, photo, alt, imgClassName, text }) => (
                 <figure key={name} className="bg-card rounded-site p-7 max-[560px]:p-5 shadow-site">
                   {/* Header row: reviewer, then "service for pet" and the date on the
                       left; the pet's photo in the top right corner (owner's choice). */}
@@ -633,7 +648,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                     {/* Tapping the photo opens it full screen, like the offer card photos.
                         sizes is double the circle so the zoomed-in crop stays sharp. */}
                     <div className="relative w-14 h-14 shrink-0 rounded-full overflow-hidden bg-cream-alt">
-                      <PhotoViewer image={photo} alt={pet} imgClassName={imgClassName} sizes="112px" />
+                      <PhotoViewer image={photo} alt={alt[lang]} imgClassName={imgClassName} sizes="112px" />
                     </div>
                   </figcaption>
                   {/* The quote itself is in English on both sites. */}

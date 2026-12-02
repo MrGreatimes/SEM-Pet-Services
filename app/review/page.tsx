@@ -7,7 +7,7 @@ export const metadata = pageMetadata(
   "en",
   "/review",
   "Leave a Review | Strol Pet Services",
-  "Share how your pet's care with Strol Pet Services went.",
+  "Tell me how your pet's dog walk, cat sitting visit or overnight stay with Strol Pet Services went. Your review helps other Seattle pet owners choose care.",
   { robots: { index: false, follow: true } }
 );
 

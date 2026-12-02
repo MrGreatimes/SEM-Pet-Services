@@ -5,7 +5,7 @@ export const metadata = pageMetadata(
   "en",
   "/",
   "Strol Pet Services | Dog Walking & Pet Sitting in Seattle",
-  "Licensed, bonded and insured pet care in Seattle: dog walking, overnight and cat sitting, with daily updates and a complimentary meet & greet."
+  "Behavior-trained, licensed and insured pet sitting and dog walking in Ballard and nearby North Seattle neighborhoods. Book a free meet & greet today."
 );
 
 export default function Page() {

@@ -5,7 +5,7 @@ export const metadata = pageMetadata(
   "es",
   "/",
   "Strol Pet Services | Paseo de perros y cuidado de mascotas en Seattle",
-  "Cuidado de mascotas en Seattle con licencia, afianzado y asegurado: paseo de perros, cuidado nocturno y cuidado de gatos, con actualizaciones diarias y una cita para conocernos sin costo. Se habla español."
+  "Cuidado de mascotas y paseo de perros en Ballard y el norte de Seattle, con formación en manejo de conducta, licencia y seguro. Atención en español."
 );
 
 export default function Page() {
