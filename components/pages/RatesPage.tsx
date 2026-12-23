@@ -47,6 +47,8 @@ const copy = {
       head: ["Length", "Rate"],
       rows: [["20 minutes", "$25"], ["30 minutes", "$32"], ["45 minutes", "$38"], ["60 minutes", "$48"]] as Row[],
       longer: "Longer walks are available on request.",
+      groupLead: "Group walks:",
+      group: "coming soon.",
       addOns: [
         ["Additional dog, same household", "+$7/walk"],
         ["Weekend walks", "+$5/walk"],
@@ -63,7 +65,7 @@ const copy = {
       divider: "Overnight Pet Sitting",
       baseTitle: "Base Rate",
       head: ["Service", "Rate"],
-      rows: [["Overnight stay (base)", "$70/night"]] as Row[],
+      rows: [["Overnight stay (base)", "$85/night"]] as Row[],
       covers:
         "Covers care for one dog: arrival and departure, two feedings, four to five potty trips, pad maintenance, overnight house presence, plenty of play and attention, and daily photo and text updates.",
       addOns: [
@@ -72,7 +74,8 @@ const copy = {
         ["45-minute walk", "+$24/day"],
         ["60-minute walk", "+$30/day"],
         ["No yard access (street-only potty trips)", "+$10/night"],
-        ["Each additional pet (dog or cat), base care", "+$7/night"],
+        ["Each additional cat, base care", "+$10/night"],
+        ["Each additional dog, base care", "+$20/night"],
         ["Each additional dog, per walk", "+$7/walk"],
         [
           <>
@@ -88,18 +91,25 @@ const copy = {
       buildsTitle: "Common Builds",
       buildsHead: ["Profile", "Nightly"],
       builds: [
-        ["Yard access, no walks", "$70"],
-        ["One 20-minute walk, yard", "$85"],
-        ["Two 20-minute walks, apartment", "$110"],
-        ["Three 20-minute walks", "$115"],
-        ["Three 60-minute walks", "$160"],
+        ["Yard access, no walks", "$85"],
+        ["One 20-minute walk, yard", "$100"],
+        ["Two 20-minute walks, apartment", "$125"],
+        ["Three 20-minute walks", "$130"],
+        ["Three 60-minute walks", "$175"],
       ] as Row[],
     },
     cat: {
       divider: "Cat Sitting",
       ratesTitle: "Visit Rates",
       head: ["Visit", "Rate"],
-      rows: [["30-minute visit", "$27"], ["45-minute visit", "$35"], ["60-minute visit", "$42"], ["Overnight house sitting", "$75"]] as Row[],
+      rows: [
+        ["30-minute visit", "$25"],
+        ["45-minute visit", "$33"],
+        ["60-minute visit", "$40"],
+        ["90-minute visit", "$53"],
+        ["2-hour visit", "$63"],
+        ["Overnight house sitting", "$90"],
+      ] as Row[],
       addOns: [
         ["Weekend and evening visits (after 4pm)", "+$5/visit"],
         [`Holiday visits (${holidaysEn})`, "+$10/visit"],
@@ -118,6 +128,13 @@ const copy = {
         ["Each extra dog", "+$20"],
         [`Holiday trips (${holidaysEn})`, "+$10/trip"],
       ] as Row[],
+    },
+    enrichment: {
+      divider: "Enrichment Sessions",
+      title: "Session Rates",
+      note: "A standalone session of games, puzzles and sniffing work to keep your pet's mind busy, booked on its own.",
+      head: ["Length", "Rate"],
+      rows: [["20 minutes", "$12"], ["30 minutes", "$17"], ["45 minutes", "$24"], ["60 minutes", "$30"]] as Row[],
     },
     firstTitle: "Before Your First Booking",
     firstIntro: "Get these before your first walk or stay:",
@@ -168,15 +185,35 @@ const copy = {
     ],
     paymentShortTitle: "Walks, visits and park trips",
     paymentShort: "Paid after each service",
+    rateChangeTitle: "Rate changes",
+    rateChange: (
+      <>
+        <StrolMacron /> will give at least 2 weeks&apos; notice before any rate change, and rates already confirmed for a
+        booking will not change.
+      </>
+    ),
     methods: ["Square", "Venmo", "Zelle", "Cash"],
     lateTitle: "Late payment",
     late: "If a balance is still unpaid 7 days after it's due, a one-time late fee of 10% of the unpaid balance is added, and future bookings are paused until the full amount is paid.",
     duringTitle: "During Your Booking",
     during: [
       ["Supplies", "Please leave enough food, treats, medications, litter and supplies for the whole booking, plus extra in case your return is delayed. If supplies run out and I have to buy more, you'll reimburse the full cost."],
-      ["Keys", "Keys are labeled with a code only, never your name or address, and are returned at the end of each booking unless you'd like me to keep one for future bookings."],
-      ["Photos", "Photos of your pet may be shared on Strol's website and social media. Your name, address and home are never shown. You can opt out anytime."],
-    ],
+      [
+        "Keys",
+        <>
+          Keys are labeled with a code only, never your name or address, and are returned at the end of each booking
+          unless you&apos;d like me to keep one for future bookings. A lost key will be replaced at <StrolMacron />&apos;s
+          cost.
+        </>,
+      ],
+      [
+        "Photos",
+        <>
+          Photos of your pet may be shared on <StrolMacron />&apos;s website and social media. Your name, address and home
+          are never shown. You can opt out anytime.
+        </>,
+      ],
+    ] as [string, React.ReactNode][],
     emergencyTitle: "In an Emergency",
     emergency:
       "My approach is prevention-first: staying alert to hazards and avoiding unnecessary risk during every walk or stay. If a medical emergency does happen, I'll contact you immediately and arrange transport for your pet by pet taxi or with your help, to your designated vet, or to the nearest emergency vet if I can't reach you.",
@@ -212,6 +249,8 @@ const copy = {
       head: ["Duración", "Tarifa"],
       rows: [["20 minutos", "$25"], ["30 minutos", "$32"], ["45 minutos", "$38"], ["60 minutos", "$48"]] as Row[],
       longer: "Se pueden pedir paseos más largos.",
+      groupLead: "Paseos en grupo:",
+      group: "próximamente.",
       addOns: [
         ["Perro adicional del mismo hogar", "+$7/paseo"],
         ["Paseos en fin de semana", "+$5/paseo"],
@@ -228,7 +267,7 @@ const copy = {
       divider: "Cuidado nocturno de mascotas",
       baseTitle: "Tarifa base",
       head: ["Servicio", "Tarifa"],
-      rows: [["Estadía nocturna (base)", "$70/noche"]] as Row[],
+      rows: [["Estadía nocturna (base)", "$85/noche"]] as Row[],
       covers:
         "Cubre el cuidado de un perro: llegada y salida, dos comidas, de cuatro a cinco salidas para hacer sus necesidades, cambio de tapetes, compañía en casa durante la noche, mucho juego y atención, y fotos y mensajes diarios.",
       addOns: [
@@ -237,7 +276,8 @@ const copy = {
         ["Paseo de 45 minutos", "+$24/día"],
         ["Paseo de 60 minutos", "+$30/día"],
         ["Sin acceso a patio (salidas solo a la calle)", "+$10/noche"],
-        ["Cada mascota adicional (perro o gato), cuidado básico", "+$7/noche"],
+        ["Cada gato adicional, cuidado básico", "+$10/noche"],
+        ["Cada perro adicional, cuidado básico", "+$20/noche"],
         ["Cada perro adicional, por paseo", "+$7/paseo"],
         [
           <>
@@ -253,11 +293,11 @@ const copy = {
       buildsTitle: "Combinaciones comunes",
       buildsHead: ["Perfil", "Por noche"],
       builds: [
-        ["Con patio, sin paseos", "$70"],
-        ["Un paseo de 20 minutos, con patio", "$85"],
-        ["Dos paseos de 20 minutos, departamento", "$110"],
-        ["Tres paseos de 20 minutos", "$115"],
-        ["Tres paseos de 60 minutos", "$160"],
+        ["Con patio, sin paseos", "$85"],
+        ["Un paseo de 20 minutos, con patio", "$100"],
+        ["Dos paseos de 20 minutos, departamento", "$125"],
+        ["Tres paseos de 20 minutos", "$130"],
+        ["Tres paseos de 60 minutos", "$175"],
       ] as Row[],
     },
     cat: {
@@ -265,10 +305,12 @@ const copy = {
       ratesTitle: "Tarifas por visita",
       head: ["Visita", "Tarifa"],
       rows: [
-        ["Visita de 30 minutos", "$27"],
-        ["Visita de 45 minutos", "$35"],
-        ["Visita de 60 minutos", "$42"],
-        ["Cuidado nocturno en casa", "$75"],
+        ["Visita de 30 minutos", "$25"],
+        ["Visita de 45 minutos", "$33"],
+        ["Visita de 60 minutos", "$40"],
+        ["Visita de 90 minutos", "$53"],
+        ["Visita de 2 horas", "$63"],
+        ["Cuidado nocturno en casa", "$90"],
       ] as Row[],
       addOns: [
         ["Visitas en fin de semana y por la tarde (después de las 4pm)", "+$5/visita"],
@@ -288,6 +330,13 @@ const copy = {
         ["Cada perro adicional", "+$20"],
         [`Visitas en días festivos (${holidaysEs})`, "+$10/visita"],
       ] as Row[],
+    },
+    enrichment: {
+      divider: "Sesiones de enriquecimiento",
+      title: "Tarifas por sesión",
+      note: "Una sesión aparte, con juegos, rompecabezas y ejercicios de olfato para mantener activa la mente de su mascota.",
+      head: ["Duración", "Tarifa"],
+      rows: [["20 minutos", "$12"], ["30 minutos", "$17"], ["45 minutos", "$24"], ["60 minutos", "$30"]] as Row[],
     },
     firstTitle: "Antes de su primera reserva",
     firstIntro: "Necesito lo siguiente antes de su primer paseo o estadía:",
@@ -340,15 +389,35 @@ const copy = {
     ],
     paymentShortTitle: "Paseos, visitas y visitas al parque",
     paymentShort: "Se pagan después de cada servicio",
+    rateChangeTitle: "Cambios de tarifa",
+    rateChange: (
+      <>
+        <StrolMacron /> avisará con al menos 2 semanas de anticipación antes de cualquier cambio de tarifa, y las tarifas
+        ya confirmadas para una reserva no cambiarán.
+      </>
+    ),
     methods: ["Square", "Venmo", "Zelle", "Efectivo"],
     lateTitle: "Pago atrasado",
     late: "Si un saldo sigue sin pagarse 7 días después de la fecha en que vencía, se agrega un cargo único por pago atrasado del 10% del saldo pendiente, y las reservas futuras quedan en pausa hasta que se pague el monto completo.",
     duringTitle: "Durante su reserva",
     during: [
       ["Comida y artículos", "Por favor deje suficiente comida, premios, medicamentos, arena y demás artículos para toda la reserva, y un poco más por si su regreso se retrasa. Si se acaban y tengo que comprar más, usted me reembolsa el costo completo."],
-      ["Llaves", "Las llaves se marcan solo con un código, nunca con su nombre ni su dirección, y se las devuelvo al final de cada reserva, a menos que prefiera que me quede con una para futuras reservas."],
-      ["Fotos", "Es posible que comparta fotos de su mascota en el sitio web y las redes sociales de Strol. Nunca se muestran su nombre, su dirección ni su casa. Puede pedir que no se compartan en cualquier momento."],
-    ],
+      [
+        "Llaves",
+        <>
+          Las llaves se marcan solo con un código, nunca con su nombre ni su dirección, y se las devuelvo al final de cada
+          reserva, a menos que prefiera que me quede con una para futuras reservas. Si se pierde una llave, se reemplaza a
+          costa de <StrolMacron />.
+        </>,
+      ],
+      [
+        "Fotos",
+        <>
+          Es posible que comparta fotos de su mascota en el sitio web y las redes sociales de <StrolMacron />. Nunca se
+          muestran su nombre, su dirección ni su casa. Puede pedir que no se compartan en cualquier momento.
+        </>,
+      ],
+    ] as [string, React.ReactNode][],
     emergencyTitle: "En caso de emergencia",
     emergency:
       "Mi enfoque es la prevención: estar atento a los peligros y evitar riesgos innecesarios en cada paseo o estadía. Si llega a ocurrir una emergencia médica, me comunicaré con usted de inmediato y organizaré el traslado de su mascota, en un taxi para mascotas o con su ayuda, a su veterinario, o a la clínica veterinaria de emergencia más cercana si no logro comunicarme con usted.",
@@ -455,6 +524,9 @@ export default function RatesPage({ lang }: { lang: Lang }) {
                   <h3 className={blockTitle}>{t.walking.ratesTitle}</h3>
                   <RateTable head={t.walking.head} rows={t.walking.rows} />
                   <p className="text-charcoal-soft text-[0.85rem] mt-4">{t.walking.longer}</p>
+                  <p className="text-charcoal-soft text-[0.85rem] mt-2">
+                    <strong className="text-charcoal">{t.walking.groupLead}</strong> {t.walking.group}
+                  </p>
                 </div>
 
                 <div className={`${card} mt-8`}>
@@ -526,6 +598,16 @@ export default function RatesPage({ lang }: { lang: Lang }) {
               </div>
             </div>
 
+            {/* Enrichment Sessions: standalone service (price and length still to be set by the owner) */}
+            <div id="enrichment" className={`${narrow} mt-14 ${anchor}`}>
+              <Divider label={t.enrichment.divider} />
+              <div className={card}>
+                <h3 className={blockTitle}>{t.enrichment.title}</h3>
+                <p className={rateNote}>{t.enrichment.note}</p>
+                <RateTable head={t.enrichment.head} rows={t.enrichment.rows} />
+              </div>
+            </div>
+
             {/* Before Your First Booking */}
             <div className={`${narrow} ${card} mt-14`}>
               <h2 className={blockTitle}>{t.firstTitle}</h2>
@@ -582,6 +664,8 @@ export default function RatesPage({ lang }: { lang: Lang }) {
                 </div>
                 <h4 className={`${subTitle} mt-6`}>{t.lateTitle}</h4>
                 <p className="text-charcoal-soft">{t.late}</p>
+                <h4 className={`${subTitle} mt-6`}>{t.rateChangeTitle}</h4>
+                <p className="text-charcoal-soft">{t.rateChange}</p>
               </div>
 
               <div className={`${card} mt-8`}>

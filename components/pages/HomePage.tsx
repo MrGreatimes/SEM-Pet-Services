@@ -76,13 +76,13 @@ const copy = {
     cat: {
       alt: "Tabby Maine Coon cat stretched out on a fluffy pink blanket",
       title: "Cat Sitting",
-      price: "$27–$42 per visit",
-      items: ["30 to 60-minute visits, plus overnight house sitting."],
+      price: "$25–$63 per visit",
+      items: ["30-minute to 2-hour visits, plus overnight house sitting."],
     },
     overnight: {
       alt: "Blue merle corgi relaxing at home by the fireplace",
       title: "Overnight Stay",
-      price: "From $70 per night",
+      price: "From $85 per night",
       items: ["Feedings, potty trips and overnight house presence included", "Add walks from +$15/day"],
     },
     offerTitle: (
@@ -94,11 +94,36 @@ const copy = {
       "Good for a walk, cat visit, overnight stay or park trip, and it starts with a complimentary meet & greet. One per household.",
     referralLead: "Already a client?",
     referralText: "Refer a friend and you get $25 off your next booking once their first one is done.",
+    moreServices: "Also available: standalone enrichment sessions, from $12 for 20 minutes. Group walks are coming soon.",
     seeRates: "See all rates & policies",
     missionLabel: "My Mission",
-    missionTitle: "Every Dog Deserves to Feel Loved",
-    missionIntro:
-      "Caring for dogs of every age and temperament has taught me that trust is earned one visit at a time, not promised in a listing.",
+    // Mission statement and core values: word for word from the owner's business plan (Nov 30, 2026).
+    missionTitle: "The Care You'd Give Them Yourself",
+    missionIntro: (
+      <>
+        <StrolMacron /> gives you a trusted, reliable caretaker for your home and pets while you&apos;re away, so you never
+        have to wonder whether your loved ones are getting the care you&apos;d give them yourself.
+      </>
+    ),
+    valuesTitle: "My Core Values",
+    values: [
+      {
+        title: "Consistency",
+        text: "One person, every visit. Your pet always knows who is coming, and you always know who is in your home.",
+      },
+      {
+        title: "Honesty",
+        text: "Honesty is the default. Clear prices, straight answers, and the full story on every visit, good or bad.",
+      },
+      {
+        title: "Calm, Genuine Care",
+        text: "A down-to-earth, calm presence that helps pets settle and builds lasting relationships with the people and animals I care for.",
+      },
+      {
+        title: "Behavior-Informed Care",
+        text: "I read each pet's signals, keep their routine steady, and use positive reinforcement so they feel safe while you're away. My behavior technician training means I spot stress early, set pets up to succeed rather than correct them after the fact, and give owners detailed notes on how their pet really did.",
+      },
+    ],
     photosLabel: "Photos of Sean with pets",
     photoAlts: [
       "Sean, Strol's owner, kneeling on a sunny street with two German shepherds",
@@ -133,7 +158,7 @@ const copy = {
     contactText: "Pick a time to meet and I'll confirm it.",
     bookMeet: "Book a Meet & Greet",
     newTab: " (opens in a new tab)",
-    meetDetails: "Free · 30 minutes · Location of your choice",
+    meetDetails: "Complimentary · 30 minutes · Location of your choice",
     phonePrompt: "Prefer to talk? Call or text",
     bookingNote: null as string | null,
     or: "or",
@@ -195,13 +220,13 @@ const copy = {
     cat: {
       alt: "Gato maine coon atigrado estirado sobre una cobija rosa y esponjosa",
       title: "Cuidado de gatos",
-      price: "$27–$42 por visita",
-      items: ["Visitas de 30 a 60 minutos, y también cuidado nocturno en casa."],
+      price: "$25–$63 por visita",
+      items: ["Visitas de 30 minutos a 2 horas, y también cuidado nocturno en casa."],
     },
     overnight: {
       alt: "Corgi merle azul descansando en casa junto a la chimenea",
       title: "Estadía nocturna",
-      price: "Desde $70 por noche",
+      price: "Desde $85 por noche",
       items: [
         "Incluye comidas, salidas para hacer sus necesidades y compañía en casa durante la noche",
         "Agregue paseos desde +$15/día",
@@ -217,11 +242,36 @@ const copy = {
     referralLead: "¿Ya es cliente?",
     referralText:
       "Recomiende a alguien y recibirá $25 de descuento en su próxima reserva cuando esa persona termine su primera reserva.",
+    moreServices:
+      "También ofrezco sesiones de enriquecimiento por separado, desde $12 por 20 minutos. Los paseos en grupo llegan pronto.",
     seeRates: "Ver todas las tarifas y políticas",
     missionLabel: "Mi misión",
-    missionTitle: "Todo perro merece sentirse querido",
-    missionIntro:
-      "Cuidar perros de todas las edades y temperamentos me ha enseñado que la confianza se gana visita a visita, no se promete en un anuncio.",
+    missionTitle: "El cuidado que usted mismo les daría",
+    missionIntro: (
+      <>
+        <StrolMacron /> le ofrece a alguien confiable y responsable que cuide su casa y sus mascotas mientras usted no
+        está, para que nunca tenga que preguntarse si sus seres queridos reciben el cuidado que usted mismo les daría.
+      </>
+    ),
+    valuesTitle: "Mis valores",
+    values: [
+      {
+        title: "Constancia",
+        text: "Una sola persona en cada visita. Su mascota siempre sabe quién va a llegar, y usted siempre sabe quién está en su casa.",
+      },
+      {
+        title: "Honestidad",
+        text: "La honestidad es lo primero. Precios claros, respuestas directas y la historia completa de cada visita, buena o mala.",
+      },
+      {
+        title: "Cuidado tranquilo y genuino",
+        text: "Una presencia sencilla y tranquila que ayuda a las mascotas a calmarse y crea relaciones duraderas con las personas y los animales que cuido.",
+      },
+      {
+        title: "Cuidado basado en la conducta",
+        text: "Leo las señales de cada mascota, mantengo su rutina estable y uso refuerzo positivo para que se sienta segura mientras usted no está. Mi formación como técnico en conducta me permite detectar el estrés a tiempo, preparar a las mascotas para que les vaya bien en lugar de corregirlas después, y darles a los dueños notas detalladas sobre cómo le fue realmente a su mascota.",
+      },
+    ],
     photosLabel: "Fotos de Sean con mascotas",
     photoAlts: [
       "Sean, dueño de Strol, de rodillas en una calle soleada con dos pastores alemanes",
@@ -256,7 +306,7 @@ const copy = {
     contactText: "Elija un horario para conocernos y se lo confirmaré.",
     bookMeet: "Agendar cita para conocernos",
     newTab: " (se abre en una pestaña nueva)",
-    meetDetails: "Gratis · 30 minutos · En el lugar que usted elija",
+    meetDetails: "Sin costo · 30 minutos · En el lugar que usted elija",
     phonePrompt: "¿Prefiere hablar? Llame o mándeme un mensaje de texto al",
     // Square's booking page has no Spanish version of my service text; remove this line
     // if that changes.
@@ -420,35 +470,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
           />
         </section>
 
-        {/* WHY STROL */}
-        {/* On phones (<=560px) the cards become compact rows (emoji left, text right).
-            At <=440px the section fills the screen height and the four cards stretch
-            equally to fill the space below the heading. */}
-        <section className="py-12 max-[560px]:py-10 bg-surface max-[440px]:min-h-[100svh] max-[440px]:pt-12 max-[440px]:pb-2 max-[440px]:flex">
-          <div className="mx-auto max-w-site px-6 max-[440px]:w-full max-[440px]:flex max-[440px]:flex-col">
-            <p className="font-heading font-semibold text-primary-dark uppercase tracking-[0.08em] text-[0.85rem] mb-2 text-center">
-              {t.whyLabel} <StrolMacron caps />
-            </p>
-            <h2 className="text-center">{t.whyTitle}</h2>
-            <div className="grid grid-cols-4 max-[860px]:grid-cols-2 max-[560px]:grid-cols-1 gap-6 max-[560px]:gap-3 mt-8 max-[560px]:mt-6 max-[440px]:flex-1 max-[440px]:min-h-0 max-[440px]:auto-rows-fr max-[440px]:gap-1.5 max-[440px]:mt-3">
-              {t.whyCards.map(({ emoji, title, text }) => (
-                <div
-                  key={title}
-                  className="bg-card rounded-site p-7 px-5 text-center shadow-site max-[560px]:flex max-[560px]:items-start max-[440px]:items-center max-[560px]:gap-4 max-[560px]:p-4 max-[440px]:py-2.5 max-[440px]:gap-3 max-[560px]:text-left"
-                >
-                  <div aria-hidden="true" className="text-3xl mb-3 max-[560px]:text-2xl max-[440px]:text-xl max-[560px]:mb-0 max-[560px]:shrink-0">{emoji}</div>
-                  <div>
-                    <h3 className="text-[1.05rem] mb-2 max-[560px]:text-base max-[440px]:text-[0.9rem] max-[560px]:mb-1">{title}</h3>
-                    <p className="text-charcoal-soft text-[0.92rem] max-[560px]:text-[0.85rem] max-[440px]:text-[0.78rem] max-[560px]:leading-snug">
-                      {text}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* SERVICES */}
         <section id="services" className="py-16 max-[440px]:pt-10 max-[440px]:pb-12 bg-surface">
           <div className="mx-auto max-w-site px-6">
@@ -532,11 +553,44 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </p>
             </div>
 
+            <p className="text-charcoal-soft text-[0.95rem] max-[440px]:text-[0.875rem] text-center max-w-[900px] max-[860px]:max-w-[560px] mx-auto mt-6 max-[860px]:mt-5">
+              {t.moreServices}
+            </p>
+
             <p className="text-center mt-8 max-[860px]:mt-6">
               <a href={rates} className="font-heading font-semibold text-primary-dark underline underline-offset-4 hover:text-primary">
                 {t.seeRates} &rarr;
               </a>
             </p>
+          </div>
+        </section>
+
+        {/* WHY STROL */}
+        {/* On phones (<=560px) the cards become compact rows (emoji left, text right).
+            At <=440px the section fills the screen height and the four cards stretch
+            equally to fill the space below the heading. */}
+        <section className="py-12 max-[560px]:py-10 bg-surface max-[440px]:min-h-[100svh] max-[440px]:pt-12 max-[440px]:pb-2 max-[440px]:flex">
+          <div className="mx-auto max-w-site px-6 max-[440px]:w-full max-[440px]:flex max-[440px]:flex-col">
+            <p className="font-heading font-semibold text-primary-dark uppercase tracking-[0.08em] text-[0.85rem] mb-2 text-center">
+              {t.whyLabel} <StrolMacron caps />
+            </p>
+            <h2 className="text-center">{t.whyTitle}</h2>
+            <div className="grid grid-cols-4 max-[860px]:grid-cols-2 max-[560px]:grid-cols-1 gap-6 max-[560px]:gap-3 mt-8 max-[560px]:mt-6 max-[440px]:flex-1 max-[440px]:min-h-0 max-[440px]:auto-rows-fr max-[440px]:gap-1.5 max-[440px]:mt-3">
+              {t.whyCards.map(({ emoji, title, text }) => (
+                <div
+                  key={title}
+                  className="bg-card rounded-site p-7 px-5 text-center shadow-site max-[560px]:flex max-[560px]:items-start max-[440px]:items-center max-[560px]:gap-4 max-[560px]:p-4 max-[440px]:py-2.5 max-[440px]:gap-3 max-[560px]:text-left"
+                >
+                  <div aria-hidden="true" className="text-3xl mb-3 max-[560px]:text-2xl max-[440px]:text-xl max-[560px]:mb-0 max-[560px]:shrink-0">{emoji}</div>
+                  <div>
+                    <h3 className="text-[1.05rem] mb-2 max-[560px]:text-base max-[440px]:text-[0.9rem] max-[560px]:mb-1">{title}</h3>
+                    <p className="text-charcoal-soft text-[0.92rem] max-[560px]:text-[0.85rem] max-[440px]:text-[0.78rem] max-[560px]:leading-snug">
+                      {text}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -573,6 +627,19 @@ export default function HomePage({ lang }: { lang: Lang }) {
                   <p key={para} className="text-charcoal-soft">
                     {para}
                   </p>
+                ))}
+              </div>
+            </div>
+
+            {/* Core values (owner's business plan): 2x2 on desktop, one column on phones. */}
+            <div className="max-w-[900px] mx-auto mt-12 max-[440px]:mt-6">
+              <h3 className="text-center text-[1.15rem] max-[440px]:text-base text-primary-dark">{t.valuesTitle}</h3>
+              <div className="grid grid-cols-2 max-[560px]:grid-cols-1 gap-5 max-[560px]:gap-3 mt-5 max-[440px]:mt-3">
+                {t.values.map(({ title, text }) => (
+                  <div key={title} className="bg-card rounded-site shadow-site p-6 max-[560px]:p-4">
+                    <h4 className="font-heading font-bold text-[1.02rem] max-[440px]:text-[0.95rem] text-charcoal mb-1.5">{title}</h4>
+                    <p className="text-charcoal-soft text-[0.92rem] max-[440px]:text-[0.85rem] leading-relaxed max-[440px]:leading-snug">{text}</p>
+                  </div>
                 ))}
               </div>
             </div>
